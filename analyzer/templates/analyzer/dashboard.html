@@ -1,0 +1,124 @@
+{% extends 'analyzer/base.html' %}
+{% load static %}
+
+{% block title %}
+Dashboard | ResearchAnalyzer
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-header">
+
+    <div>
+
+        <p class="dashboard-label">
+            YOUR WORKSPACE
+        </p>
+
+        <h1>
+            Welcome, {{ user.first_name|default:user.email }}
+        </h1>
+
+        
+
+    </div>
+
+    <a
+        href="{% url 'new_analysis' %}"
+        class="analyze-button"
+    >
+        Analyze New Paper
+    </a>
+
+</div>
+
+<div class="dashboard-stats">
+
+    <div class="stat-card">
+
+        <div class="stat-card-title">
+            Total Analyses
+        </div>
+
+        <p class="stat-card-number">
+            {{ total_analyses }}
+        </p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-card-title">
+            Documents Uploaded
+        </div>
+
+        <p class="stat-card-number">
+            {{ uploaded_count }}
+        </p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-card-title">
+            Supported Formats
+        </div>
+
+        <p class="stat-card-number">
+            5
+        </p>
+
+    </div>
+
+</div>
+
+<div class="dashboard-graphs">
+
+    <div class="graph-card">
+
+        <h2>
+            Documents by Type
+        </h2>
+
+        <p class="graph-description">
+            Distribution of uploaded research documents
+        </p>
+
+        <div class="chart-container">
+
+            <canvas id="fileTypeChart"></canvas>
+
+        </div>
+
+    </div>
+
+    <div class="graph-card">
+
+        <h2>
+            Analysis Activity
+        </h2>
+
+        <p class="graph-description">
+            Number of research papers analyzed over time
+        </p>
+
+        <div class="chart-container">
+
+            <canvas id="monthlyChart"></canvas>
+
+        </div>
+
+    </div>
+
+</div>
+
+{{ file_type_labels|json_script:"file-type-labels" }}
+{{ file_type_values|json_script:"file-type-values" }}
+{{ month_labels|json_script:"month-labels" }}
+{{ month_values|json_script:"month-values" }}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<script src="{% static 'analyzer/js/script.js' %}"></script>
+
+{% endblock %}

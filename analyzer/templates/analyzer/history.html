@@ -1,0 +1,54 @@
+{% extends 'analyzer/base.html' %}
+{% block title %}History | ResearchAnalyzer{% endblock %}
+{% block content %}
+<p class="section-label">YOUR RESEARCH</p><h1>Analysis History</h1>
+
+<form method="get" class="d-flex gap-2 mb-4">
+    <input type="text" name="q" class="form-control" placeholder="Search by title..." value="{{ query }}">
+    <select name="type" class="form-control" style="max-width: 150px;">
+        <option value="">All Types</option>
+        <option value="pdf" {% if doc_type == 'pdf' %}selected{% endif %}>PDF</option>
+        <option value="docx" {% if doc_type == 'docx' %}selected{% endif %}>DOCX</option>
+        <option value="pptx" {% if doc_type == 'pptx' %}selected{% endif %}>PPTX</option>
+        <option value="xlsx" {% if doc_type == 'xlsx' %}selected{% endif %}>XLSX</option>
+        <option value="txt" {% if doc_type == 'txt' %}selected{% endif %}>TXT</option>
+    </select>
+    <button type="submit" class="btn btn-dark">Filter</button>
+</form>
+
+<form method="get" action="{% url 'compare' %}" id="compare-form">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 m-0" style="color: #626975;">Select 2 papers to compare</h2>
+        <button type="submit" class="btn btn-dark" id="compare-btn" disabled>Compare Selected</button>
+    </div>
+    {% for analysis in analyses %}
+    <div class="border rounded p-3 my-3 bg-white shadow-sm">
+        <div class="d-flex justify-content-between">
+            <h2 class="h5">
+                <input type="checkbox" name="paper" value="{{ analysis.id }}" class="compare-checkbox me-2"> 
+                {{ analysis.title }}
+            </h2>
+            <small class="text-muted">{{ analysis.created_at|date:'M j, Y' }}</small>
+        </div>
+        <p class="mt-2 text-muted">{{ analysis.summary|truncatewords:35 }}</p>
+        <a href="{% url 'analysis_detail' analysis.id %}" class="fw-bold text-dark text-decoration-none">View analysis →</a>
+    </div>
+    {% empty %}
+    <p>No analyses found.</p>
+    {% endfor %}
+</form>
+
+<script>
+document.querySelectorAll('.compare-checkbox').forEach(cb => {
+    cb.addEventListener('change', () => {
+        let checked = document.querySelectorAll('.compare-checkbox:checked').length;
+        document.getElementById('compare-btn').disabled = (checked !== 2);
+        if(checked >= 2) {
+            document.querySelectorAll('.compare-checkbox:not(:checked)').forEach(un => un.disabled = true);
+        } else {
+            document.querySelectorAll('.compare-checkbox').forEach(un => un.disabled = false);
+        }
+    });
+});
+</script>
+{% endblock %}

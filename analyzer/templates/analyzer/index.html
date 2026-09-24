@@ -1,0 +1,959 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ResearchAnalyzer</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Project CSS -->
+    <link
+        rel="stylesheet"
+        href="{% static 'analyzer/css/style.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar navbar-expand-lg research-navbar">
+
+    <div class="container">
+
+
+        <!-- LOGO -->
+
+        <a
+            class="navbar-brand research-logo"
+            href="{% url 'home' %}"
+        >
+
+            <span class="logo-icon">
+                <i class="bi bi-book-half"></i>
+            </span>
+
+            <strong>Research</strong><span class="logo-light">Analyzer</span>
+
+        </a>
+
+
+
+        <!-- MOBILE MENU BUTTON -->
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+        >
+
+            <i class="bi bi-list"></i>
+
+        </button>
+
+
+
+        <!-- NAVIGATION -->
+
+        <div
+            class="collapse navbar-collapse"
+            id="mainNavbar"
+        >
+
+
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link active"
+                        href="{% url 'home' %}#home"
+                    >
+                        Home
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="{% url 'home' %}#features"
+                    >
+                        Features
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="{% url 'home' %}#how-it-works"
+                    >
+                        How It Works
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="{% url 'home' %}#about"
+                    >
+                        About
+                    </a>
+
+                </li>
+
+
+            </ul>
+
+
+
+            <!-- RIGHT SIDE BUTTONS -->
+
+            <div class="navbar-buttons">
+
+
+                {% if user.is_authenticated %}
+
+
+                    <!-- DASHBOARD -->
+
+                    <a
+                        href="{% url 'dashboard' %}"
+                        class="btn login-btn"
+                    >
+                        Dashboard
+                    </a>
+
+
+
+                    <!-- LOGOUT -->
+
+                    <form
+                        method="post"
+                        action="{% url 'logout' %}"
+                        style="display: inline;"
+                    >
+
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="btn get-started-btn"
+                        >
+                            Logout
+                        </button>
+
+                    </form>
+
+
+                {% else %}
+
+
+                    <!-- LOGIN -->
+
+                    <a
+                        href="{% url 'login' %}"
+                        class="btn login-btn"
+                    >
+                        Login
+                    </a>
+
+
+
+                    <!-- REGISTER -->
+
+                    <a
+                        href="{% url 'register' %}"
+                        class="btn get-started-btn"
+                    >
+                        Get Started
+                    </a>
+
+
+                {% endif %}
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     HERO SECTION
+===================================================== -->
+
+<section
+    class="hero-section"
+    id="home"
+>
+
+    <div class="container">
+
+        <div class="row align-items-center hero-row">
+
+
+            <!-- LEFT SIDE -->
+
+            <div class="col-lg-6 hero-content">
+
+
+                <p class="hero-small-title">
+                    TURN RESEARCH INTO INSIGHTS
+                </p>
+
+
+                <h1>
+
+                    Understand<br>
+                    Research Papers<br>
+                    Faster and Smarter
+
+                </h1>
+
+
+                <p class="hero-description">
+
+                    Upload your research paper and get clear summaries,
+                    key findings, methodology and future scope in seconds.
+
+                </p>
+
+
+
+                <!-- HERO BUTTONS -->
+
+                <div class="hero-buttons">
+
+
+                    <!-- UPLOAD PAPER -->
+
+                    <a
+                        href="{% url 'new_analysis' %}"
+                        class="btn upload-btn"
+                    >
+
+                        <i class="bi bi-upload"></i>
+
+                        Upload a Paper
+
+                    </a>
+
+
+
+                    <!-- LEARN MORE -->
+
+                    <a
+                        href="#features"
+                        class="btn learn-btn"
+                    >
+
+                        <i class="bi bi-file-text"></i>
+
+                        Learn More
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- RIGHT SIDE IMAGE -->
+
+            <div class="col-lg-6 hero-image-column">
+
+
+                <div class="hero-image-wrapper">
+
+
+                    <img
+                        src="https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=1200&q=85"
+                        alt="Research paper workspace"
+                        class="hero-image"
+                    >
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FEATURES SECTION
+===================================================== -->
+
+<section
+    class="features-section"
+    id="features"
+>
+
+    <div class="container">
+
+
+        <!-- SECTION HEADING -->
+
+        <div class="section-heading text-center">
+
+
+            <p class="section-label">
+                WHAT WE OFFER
+            </p>
+
+
+            <h2>
+                Everything You Need to Understand Research
+            </h2>
+
+
+            <p>
+
+                Analyze research papers and extract meaningful
+                information without spending hours reading every page.
+
+            </p>
+
+
+        </div>
+
+
+
+        <!-- FEATURE CARDS -->
+
+        <div class="row g-4 mt-4">
+
+
+            <!-- =================================================
+                 CARD 1
+            ================================================== -->
+
+            <div class="col-md-6 col-lg-3">
+
+
+                <a
+                    href="{% url 'new_analysis' %}"
+                    class="feature-card-link"
+                >
+
+
+                    <div class="feature-card">
+
+
+                        <div class="feature-icon">
+
+                            <i class="bi bi-file-earmark-pdf"></i>
+
+                        </div>
+
+
+                        <h3>
+                            PDF Analysis
+                        </h3>
+
+
+                        <p>
+
+                            Upload research papers in PDF format
+                            and analyze their content easily.
+
+                        </p>
+
+
+                        <span class="feature-action">
+
+                            Analyze PDF
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </span>
+
+
+                    </div>
+
+
+                </a>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 CARD 2
+            ================================================== -->
+
+            <div class="col-md-6 col-lg-3">
+
+
+                <a
+                    href="{% url 'new_analysis' %}"
+                    class="feature-card-link"
+                >
+
+
+                    <div class="feature-card">
+
+
+                        <div class="feature-icon">
+
+                            <i class="bi bi-card-text"></i>
+
+                        </div>
+
+
+                        <h3>
+                            Smart Summaries
+                        </h3>
+
+
+                        <p>
+
+                            Get concise summaries that highlight
+                            the most important information.
+
+                        </p>
+
+
+                        <span class="feature-action">
+
+                            Generate Summary
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </span>
+
+
+                    </div>
+
+
+                </a>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 CARD 3
+            ================================================== -->
+
+            <div class="col-md-6 col-lg-3">
+
+
+                <a
+                    href="{% url 'new_analysis' %}"
+                    class="feature-card-link"
+                >
+
+
+                    <div class="feature-card">
+
+
+                        <div class="feature-icon">
+
+                            <i class="bi bi-bar-chart"></i>
+
+                        </div>
+
+
+                        <h3>
+                            Key Findings
+                        </h3>
+
+
+                        <p>
+
+                            Quickly identify important results,
+                            contributions and research keywords.
+
+                        </p>
+
+
+                        <span class="feature-action">
+
+                            View Findings
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </span>
+
+
+                    </div>
+
+
+                </a>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 CARD 4
+            ================================================== -->
+
+            <div class="col-md-6 col-lg-3">
+
+
+                <a
+                    href="{% url 'new_analysis' %}"
+                    class="feature-card-link"
+                >
+
+
+                    <div class="feature-card">
+
+
+                        <div class="feature-icon">
+
+                            <i class="bi bi-lightbulb"></i>
+
+                        </div>
+
+
+                        <h3>
+                            Future Insights
+                        </h3>
+
+
+                        <p>
+
+                            Discover research gaps and possible
+                            directions for future research.
+
+                        </p>
+
+
+                        <span class="feature-action">
+
+                            Explore Insights
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </span>
+
+
+                    </div>
+
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     HOW IT WORKS
+===================================================== -->
+
+<section
+    class="how-section"
+    id="how-it-works"
+>
+
+    <div class="container">
+
+
+        <div class="row align-items-center">
+
+
+            <!-- LEFT -->
+
+            <div class="col-lg-7">
+
+
+                <p class="section-label">
+                    GET STARTED IN 3 SIMPLE STEPS
+                </p>
+
+
+                <h2 class="how-title">
+                    How It Works
+                </h2>
+
+
+                <p class="how-description">
+
+                    Upload your paper, let ResearchAnalyzer process it,
+                    and get meaningful research insights.
+
+                </p>
+
+
+
+                <!-- STEP 1 -->
+
+                <div class="steps-container">
+
+
+                    <div class="step">
+
+
+                        <div class="step-number">
+                            01
+                        </div>
+
+
+                        <div class="step-content">
+
+
+                            <h3>
+                                Upload
+                            </h3>
+
+
+                            <p>
+
+                                Select your research paper in PDF,
+                                DOCX, PPTX, XLSX or TXT format.
+
+                            </p>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- STEP 2 -->
+
+                    <div class="step">
+
+
+                        <div class="step-number">
+                            02
+                        </div>
+
+
+                        <div class="step-content">
+
+
+                            <h3>
+                                Analyze
+                            </h3>
+
+
+                            <p>
+
+                                The system extracts the research
+                                content and processes it.
+
+                            </p>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- STEP 3 -->
+
+                    <div class="step">
+
+
+                        <div class="step-number">
+                            03
+                        </div>
+
+
+                        <div class="step-content">
+
+
+                            <h3>
+                                Get Results
+                            </h3>
+
+
+                            <p>
+
+                                View summaries, findings, keywords,
+                                research gaps and future scope.
+
+                            </p>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- RIGHT SIDE -->
+
+            <div class="col-lg-5">
+
+
+                <div class="research-card">
+
+
+                    <div class="research-card-image">
+
+
+                        <img
+                            src="https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=1000&q=85"
+                            alt="Research workspace"
+                        >
+
+
+                    </div>
+
+
+
+                    <div class="research-card-content">
+
+
+                        <h3>
+
+                            Smarter Research.
+                            <br>
+                            Better Understanding.
+
+                        </h3>
+
+
+                        <div class="small-line"></div>
+
+
+                        <p>
+
+                            ResearchAnalyzer helps students and researchers
+                            understand academic papers more efficiently.
+
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     ABOUT SECTION
+===================================================== -->
+
+<section
+    class="about-section"
+    id="about"
+>
+
+    <div class="container">
+
+
+        <div class="about-box">
+
+
+            <p class="section-label">
+                ABOUT RESEARCHANALYZER
+            </p>
+
+
+            <h2>
+                Making Research Easier to Understand
+            </h2>
+
+
+            <p>
+
+                ResearchAnalyzer is designed to help students and researchers
+                quickly understand academic research papers. Instead of spending
+                hours searching through lengthy papers, users can upload their
+                documents and receive structured insights.
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+
+    <div class="container">
+
+
+        <div class="row align-items-center">
+
+
+            <div class="col-md-6">
+
+
+                <div class="footer-logo">
+                    ResearchAnalyzer
+                </div>
+
+
+                <p>
+                    Built for learners. Driven by curiosity.
+                </p>
+
+
+            </div>
+
+
+
+            <div class="col-md-6">
+
+
+                <div class="footer-links">
+
+
+                    <a href="{% url 'home' %}#home">
+                        Home
+                    </a>
+
+
+                    <a href="{% url 'home' %}#features">
+                        Features
+                    </a>
+
+
+                    <a href="{% url 'home' %}#about">
+                        About
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="footer-bottom">
+
+
+            <span>
+                © 2026 ResearchAnalyzer
+            </span>
+
+
+            <span>
+                All rights reserved.
+            </span>
+
+
+        </div>
+
+
+    </div>
+
+
+</footer>
+
+
+
+<!-- =====================================================
+     BOOTSTRAP JAVASCRIPT
+===================================================== -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+</body>
+
+</html>

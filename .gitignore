@@ -1,0 +1,38 @@
+# Virtual Environment
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Media / Uploads
+media/
+!media/.keep
+
+# Environments
+.env
+.env.local
+.env.*.local
+
+# Scratch and Temp
+scratch/
+tmp/
+*.bak
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

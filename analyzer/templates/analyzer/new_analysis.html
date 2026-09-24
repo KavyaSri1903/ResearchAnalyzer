@@ -1,0 +1,534 @@
+{% extends "analyzer/base.html" %}
+
+{% block title %}
+Analyze Research Paper
+{% endblock %}
+
+
+{% block content %}
+
+<div class="analysis-page">
+
+    <!-- =====================================================
+         PAGE HEADER
+    ====================================================== -->
+
+    <div class="analysis-header">
+
+        <h1>
+            Analyze a research paper
+        </h1>
+
+        <p>
+            Upload a research document or paste research text.
+            You only need to provide one.
+        </p>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         ANALYSIS FORM
+    ====================================================== -->
+
+    <div class="analysis-card">
+
+        <form
+            method="post"
+            enctype="multipart/form-data"
+        >
+
+            {% csrf_token %}
+
+
+
+            <!-- =================================================
+                 RESEARCH TITLE
+            ================================================== -->
+
+            <div class="form-group">
+
+                <label for="{{ form.title.id_for_label }}">
+                    Research title
+                </label>
+
+                {{ form.title }}
+
+                {% if form.title.errors %}
+
+                    <div class="analysis-field-error">
+
+                        {{ form.title.errors }}
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+
+            <!-- =================================================
+                 RESEARCH DOCUMENT
+            ================================================== -->
+
+            <div class="form-group">
+
+                <label for="{{ form.uploaded_file.id_for_label }}">
+                    Research document
+                </label>
+
+
+                {{ form.uploaded_file }}
+
+
+                <div class="supported-formats">
+
+                    Supported formats:
+                    <strong>
+                        PDF, DOCX, PPTX and TXT
+                    </strong>
+
+                    (Max size: 10MB)
+
+                </div>
+
+
+                <div class="file-note">
+
+                    The file must be smaller than 10 MB.
+
+                </div>
+
+
+                {% if form.uploaded_file.errors %}
+
+                    <div class="analysis-field-error">
+
+                        {{ form.uploaded_file.errors }}
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+
+            <!-- =================================================
+                 DIVIDER
+            ================================================== -->
+
+            <div class="analysis-divider"></div>
+
+
+
+            <!-- =================================================
+                 RESEARCH TEXT
+            ================================================== -->
+
+            <div class="form-group">
+
+                <label for="{{ form.source_text.id_for_label }}">
+                    Research text
+                </label>
+
+
+                {{ form.source_text }}
+
+
+                {% if form.source_text.errors %}
+
+                    <div class="analysis-field-error">
+
+                        {{ form.source_text.errors }}
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+
+            <!-- =================================================
+                 GENERAL FORM ERRORS
+            ================================================== -->
+
+            {% if form.non_field_errors %}
+
+                <div class="form-error">
+
+                    {% for error in form.non_field_errors %}
+
+                        <div>
+                            {{ error }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+
+
+            <!-- =================================================
+                 SUBMIT BUTTON
+            ================================================== -->
+
+            <button
+                type="submit"
+                class="analyze-submit"
+            >
+
+                Analyze Paper
+
+            </button>
+
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     PAGE STYLES
+========================================================= -->
+
+<style>
+
+    /* =====================================================
+       MAIN PAGE
+    ===================================================== */
+
+    .analysis-page {
+
+        max-width: 1200px;
+
+        margin: 0 auto;
+
+        padding: 35px 40px 60px;
+
+    }
+
+
+    /* =====================================================
+       HEADER
+    ===================================================== */
+
+    .analysis-header {
+
+        text-align: center;
+
+        margin-bottom: 35px;
+
+    }
+
+
+    .analysis-header h1 {
+
+        font-size: 48px;
+
+        font-weight: 500;
+
+        color: #111318;
+
+        margin-bottom: 15px;
+
+    }
+
+
+    .analysis-header p {
+
+        font-size: 18px;
+
+        color: #333;
+
+        margin: 0;
+
+    }
+
+
+    /* =====================================================
+       CARD
+    ===================================================== */
+
+    .analysis-card {
+
+        background: #ffffff;
+
+        border: 1px solid #d8dce2;
+
+        border-radius: 10px;
+
+        padding: 40px;
+
+    }
+
+
+    /* =====================================================
+       FORM GROUP
+    ===================================================== */
+
+    .form-group {
+
+        margin-bottom: 30px;
+
+    }
+
+
+    .form-group label {
+
+        display: block;
+
+        font-size: 18px;
+
+        font-weight: 500;
+
+        color: #111;
+
+        margin-bottom: 12px;
+
+    }
+
+
+    /* =====================================================
+       INPUTS
+    ===================================================== */
+
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group input[type="file"],
+    .form-group textarea {
+
+        width: 100%;
+
+        border: 1px solid #c8ced6;
+
+        border-radius: 8px;
+
+        padding: 14px;
+
+        font-size: 16px;
+
+        background: #ffffff;
+
+        color: #111;
+
+        box-sizing: border-box;
+
+    }
+
+
+    .form-group input[type="text"]:focus,
+    .form-group input[type="email"]:focus,
+    .form-group textarea:focus {
+
+        outline: none;
+
+        border-color: #111318;
+
+        box-shadow: 0 0 0 2px rgba(17, 19, 24, 0.08);
+
+    }
+
+
+    /* =====================================================
+       FILE INPUT
+    ===================================================== */
+
+    .form-group input[type="file"] {
+
+        padding: 10px;
+
+        cursor: pointer;
+
+    }
+
+
+    /* =====================================================
+       TEXTAREA
+    ===================================================== */
+
+    .form-group textarea {
+
+        min-height: 220px;
+
+        resize: vertical;
+
+    }
+
+
+    /* =====================================================
+       SUPPORTED FORMATS
+    ===================================================== */
+
+    .supported-formats {
+
+        margin-top: 14px;
+
+        font-size: 16px;
+
+        color: #34495e;
+
+    }
+
+
+    .supported-formats strong {
+
+        font-weight: 500;
+
+    }
+
+
+    /* =====================================================
+       FILE NOTE
+    ===================================================== */
+
+    .file-note {
+
+        margin-top: 12px;
+
+        font-size: 16px;
+
+        color: #34495e;
+
+    }
+
+
+    /* =====================================================
+       DIVIDER
+    ===================================================== */
+
+    .analysis-divider {
+
+        height: 1px;
+
+        background: #cfd3d8;
+
+        margin: 40px 0;
+
+    }
+
+
+    /* =====================================================
+       ERRORS
+    ===================================================== */
+
+    .analysis-field-error {
+
+        margin-top: 10px;
+
+        padding: 10px 14px;
+
+        border: 1px solid #f1b8b8;
+
+        border-radius: 6px;
+
+        background: #fff5f5;
+
+        color: #c62828;
+
+        font-size: 15px;
+
+    }
+
+
+    .form-error {
+
+        margin: 20px 0;
+
+        padding: 14px 16px;
+
+        border: 1px solid #f1b8b8;
+
+        border-radius: 6px;
+
+        background: #fff5f5;
+
+        color: #c62828;
+
+        font-size: 16px;
+
+    }
+
+
+    /* =====================================================
+       SUBMIT BUTTON
+    ===================================================== */
+
+    .analyze-submit {
+
+        width: 100%;
+
+        border: none;
+
+        border-radius: 7px;
+
+        background: #111318;
+
+        color: #ffffff;
+
+        padding: 17px 20px;
+
+        font-size: 18px;
+
+        font-weight: 500;
+
+        cursor: pointer;
+
+        transition: 0.2s ease;
+
+    }
+
+
+    .analyze-submit:hover {
+
+        background: #25282e;
+
+    }
+
+
+    /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+
+    @media (max-width: 768px) {
+
+        .analysis-page {
+
+            padding: 25px 18px 40px;
+
+        }
+
+
+        .analysis-header h1 {
+
+            font-size: 34px;
+
+        }
+
+
+        .analysis-header p {
+
+            font-size: 16px;
+
+        }
+
+
+        .analysis-card {
+
+            padding: 25px 20px;
+
+        }
+
+    }
+
+</style>
+
+{% endblock %}
